@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HARSH INDUSTRIES Elite Costing Suite</title>
+<style>
+body{font-family:Arial,sans-serif;background:linear-gradient(135deg,#111827,#1f2937);margin:0;padding:0;display:flex;justify-content:center;align-items:center;min-height:100vh}
+.container{background:#ffffff;padding:30px;border-radius:18px;box-shadow:0 10px 25px rgba(0,0,0,.1);width:100%;max-width:480px}
+h1{text-align:center;color:#222;font-size:28px;margin-bottom:20px}
+label{display:block;margin-top:14px;font-weight:700;color:#333}
+input,select,button{width:100%;padding:12px;margin-top:6px;border-radius:10px;border:1px solid #ccc;font-size:16px;box-sizing:border-box}
+button{background:#0d6efd;color:#fff;border:none;font-weight:700;cursor:pointer;margin-top:22px}
+button:hover{background:#0b5ed7}
+.result{margin-top:22px;background:#eef7ee;padding:18px;border-radius:12px}
+.row{display:flex;justify-content:space-between;margin:8px 0}
+.total{font-size:22px;font-weight:800;color:#0a7d2c}
+.small{font-size:13px;color:#666;text-align:center;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="container">
+<div style="text-align:center;font-size:46px;">🏭</div><h1>HARSH INDUSTRIES</h1><p style="text-align:center;color:#666;margin-top:-10px;margin-bottom:15px;">Elite Industrial Costing & Quotation Suite</p>
+<label>Basic Rate (₹)</label>
+<input type="number" id="basicRate" placeholder="Enter basic GI wire rate">
+
+<label>Freight (₹)</label>
+<input type="number" id="freight" placeholder="Enter freight amount">
+
+<label>Bundle Type</label>
+<select id="bundle">
+<option value="1000">Big Bundle (+₹1000 Labour)</option>
+<option value="1500">10 KG Bundle (+₹1500 Labour)</option>
+</select>
+
+<label>Select Gauge</label>
+<select id="gauge">
+<option value="5500">13 G (+₹5500)</option>
+<option value="6900">14 G (+₹6900)</option>
+</select>
+
+<label>Selling Price (₹)</label>
+<input type="number" id="sellingPrice" placeholder="Optional selling price for profit">
+<button onclick="calculate()">Calculate Cost</button><button onclick="shareQuote()" style="margin-top:10px;background:#25D366;">WhatsApp Quote Share</button>
+
+<div class="result" id="result" style="display:none;">
+<div class="row"><span>Subtotal:</span><span id="subtotal"></span></div>
+<div class="row"><span>GST (18%):</span><span id="gst"></span></div>
+<div class="row"><span>Labour:</span><span id="showLabour"></span></div>
+<div class="row"><span>Freight:</span><span id="showFreight"></span></div>
+<hr>
+<div class="row total"><span>Cost Price:</span><span id="final"></span></div>
+<div class="row"><span>Profit / Loss:</span><span id="profit"></span></div>
+<div class="row"><span>Margin %:</span><span id="margin"></span></div><div class="row"><span>Date:</span><span id="today"></span></div>
+</div>
+<div class="small">Formula: Basic + Gauge Difference + Zafa + Loading + Insurance + GST + Freight + 170 + Labour + 500 Maintenance</div>
+<button onclick="window.print()" style="margin-top:14px;background:#198754;">Print / Save PDF</button>
+</div>
+<script>
+function formatINR(n){return '₹'+Number(n).toLocaleString('en-IN',{maximumFractionDigits:2,minimumFractionDigits:2});}
+function calculate(){
+const selling=parseFloat(document.getElementById('sellingPrice').value)||0;
+const basic=parseFloat(document.getElementById('basicRate').value)||0;
+const freight=parseFloat(document.getElementById('freight').value)||0;
+const gauge=parseFloat(document.getElementById('gauge').value)||0;
+const labour=parseFloat(document.getElementById('bundle').value)||0;
+const zafa=3445;
+const loading=515;
+const insurance=11;
+const maintenance=500;
+const unloading=170;
+const subtotal=basic+gauge+zafa+loading+insurance;
+const gst=subtotal*0.18;
+const final=subtotal+gst+freight+unloading+labour+maintenance;
+
+
+document.getElementById('subtotal').innerText=formatINR(subtotal);
+document.getElementById('gst').innerText=formatINR(gst);
+document.getElementById('showLabour').innerText=formatINR(labour);
+document.getElementById('showFreight').innerText=formatINR(freight);
+document.getElementById('final').innerText=formatINR(final);
+const diff=selling-final;
+const margin=selling?((diff/selling)*100):0;
+document.getElementById('profit').innerText=selling?formatINR(diff):'--';
+document.getElementById('margin').innerText=selling?margin.toFixed(2)+'%':'--';
+document.getElementById('today').innerText=new Date().toLocaleDateString('en-IN');
+document.getElementById('result').style.display='block';
+}
+function shareQuote(){const txt='HARSH INDUSTRIES Quote%0ACost Price: '+document.getElementById('final').innerText+'%0AProfit/Loss: '+document.getElementById('profit').innerText;window.open('https://wa.me/?text='+txt,'_blank');}
+</script>
+</body>
+</html>
